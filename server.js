@@ -17,6 +17,14 @@ app.get("/", (req, res) => {
 app.get("/health", (req, res) =>
   res.json({ status: "ok", uptime: process.uptime() }),
 );
+app.get("/about", (req, res) => {
+  res.json({
+    name: "Lab 10 — PaaS Deployment",
+    student: process.env.STUDENT_NAME || "Unknown",
+    platform: "Railway",
+    status: "Successfully updated via GitHub!"
+  });
+});
 
 app.listen(PORT, () =>
   console.log(`Running on port ${PORT} in ${process.env.NODE_ENV} mode`),
